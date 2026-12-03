@@ -35,7 +35,7 @@
       "settings": {
         "product_1": "the-pyramid-ruby-small",
         "product_2": "the-pyramid-amber-small",
-        "product_3": "the-pyramid-pearl-small",
+        "product_3": "the-pyramid-mosaic-small",
         "product_4": "the-pyramid-emerald-small"
       }
     },
@@ -58,7 +58,7 @@
       "type": "featured-products-grid",
       "settings": {
         "product_1": "the-pyramid-onyx-small",
-        "product_2": "the-pyramid-onyx-large",
+        "product_2": "the-pyramid-pearl-small",
         "product_3": "the-pyramid-tortoise-small",
         "product_4": "the-pyramid-tortoise-large"
       }
