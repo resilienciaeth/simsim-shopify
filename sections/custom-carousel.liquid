@@ -43,63 +43,43 @@
   <div class="custom-carousel" id="carousel-{{ section.id }}">
     <!-- Slide 1: Two columns desktop, single column mobile -->
     <div class="carousel-slide active" data-slide="1">
-  {%- if section.settings.slide1_link != blank -%}
-    <a href="{{ section.settings.slide1_link }}" class="slide-link" aria-label="Navigate to slide 1 link">
-  {%- endif -%}
-
-  <div class="slide-content two-columns">
-    <!-- Desktop: Left image -->
-    <div class="column desktop-only">
-      {%- if section.settings.slide1_image1 != blank -%}
-        <img
-          src="{{ section.settings.slide1_image1 | image_url: width: 800 }}"
-          alt="{{ section.settings.slide1_image1.alt | escape }}"
-          loading="eager"
-          width="{{ section.settings.slide1_image1.width }}"
-          height="{{ section.settings.slide1_image1.height }}"
-        >
-      {%- else -%}
-        <div class="placeholder-image">
-          <span>Left Image</span>
-        </div>
+      {%- if section.settings.slide1_link != blank -%}
+        <a href="{{ section.settings.slide1_link }}" class="slide-link" aria-label="Navigate to slide 1 link">
       {%- endif -%}
-    </div>
-
-    <!-- Desktop: Right image -->
-    <div class="column desktop-only">
-      {%- if section.settings.slide1_image2 != blank -%}
-        <img
-          src="{{ section.settings.slide1_image2 | image_url: width: 800 }}"
-          alt="{{ section.settings.slide1_image2.alt | escape }}"
-          loading="eager"
-          width="{{ section.settings.slide1_image2.width }}"
-          height="{{ section.settings.slide1_image2.height }}"
-        >
-      {%- else -%}
-        <div class="placeholder-image">
-          <span>Right Image</span>
+            <div class="slide-content one-column">
+        <!-- Desktop: Full width image -->
+        <div class="column desktop-only">
+          {%- if section.settings.slide1_image1 != blank -%}
+            <img
+              src="{{ section.settings.slide1_image1 | image_url: width: 1600 }}"
+              alt="{{ section.settings.slide1_image1.alt | escape }}"
+              loading="eager"
+              width="{{ section.settings.slide1_image1.width }}"
+              height="{{ section.settings.slide1_image1.height }}"
+            >
+          {%- else -%}
+            <div class="placeholder-image">
+              <span>Full Width Image</span>
+            </div>
+          {%- endif -%}
         </div>
-      {%- endif -%}
-    </div>
-
-    <!-- Mobile: Single image -->
-    <div class="column mobile-only">
-      {%- if section.settings.slide1_mobile_image != blank -%}
-        <img
-          src="{{ section.settings.slide1_mobile_image | image_url: width: 800 }}"
-          alt="{{ section.settings.slide1_mobile_image.alt | escape }}"
-          loading="lazy"
-          width="{{ section.settings.slide1_mobile_image.width }}"
-          height="{{ section.settings.slide1_mobile_image.height }}"
-        >
-      {%- else -%}
-        <div class="placeholder-image">
-          <span>Mobile Image 1</span>
+        <!-- Mobile: Single image -->
+        <div class="column mobile-only">
+          {%- if section.settings.slide1_mobile_image != blank -%}
+            <img
+              src="{{ section.settings.slide1_mobile_image | image_url: width: 800 }}"
+              alt="{{ section.settings.slide1_mobile_image.alt | escape }}"
+              loading="lazy"
+              width="{{ section.settings.slide1_mobile_image.width }}"
+              height="{{ section.settings.slide1_mobile_image.height }}"
+            >
+          {%- else -%}
+            <div class="placeholder-image">
+              <span>Mobile Image 1</span>
+            </div>
+          {%- endif -%}
         </div>
-      {%- endif -%}
-    </div>
-  </div>
-
+      </div>
       <!-- Desktop text overlay -->
       <div class="slide-text-overlay desktop-only">
         {%- if section.settings.slide1_text != blank -%}
@@ -119,12 +99,16 @@
     </div>
 
     <!-- Slide 2: Two columns desktop, single column mobile -->
-          <div class="slide-content one-column">
-        <!-- Desktop: Full-width image -->
+    <div class="carousel-slide" data-slide="2">
+      {%- if section.settings.slide2_link != blank -%}
+        <a href="{{ section.settings.slide2_link }}" class="slide-link" aria-label="Navigate to slide 2 link">
+      {%- endif -%}
+      <div class="slide-content two-columns">
+        <!-- Desktop: Two columns -->
         <div class="column desktop-only">
           {%- if section.settings.slide2_image1 != blank -%}
             <img
-              src="{{ section.settings.slide2_image1 | image_url: width: 1600 }}"
+              src="{{ section.settings.slide2_image1 | image_url: width: 800 }}"
               alt="{{ section.settings.slide2_image1.alt | escape }}"
               loading="lazy"
               width="{{ section.settings.slide2_image1.width }}"
@@ -132,11 +116,25 @@
             >
           {%- else -%}
             <div class="placeholder-image">
-              <span>Full Width Image</span>
+              <span>Image 3</span>
             </div>
           {%- endif -%}
         </div>
-
+        <div class="column desktop-only">
+          {%- if section.settings.slide2_image2 != blank -%}
+            <img
+              src="{{ section.settings.slide2_image2 | image_url: width: 800 }}"
+              alt="{{ section.settings.slide2_image2.alt | escape }}"
+              loading="lazy"
+              width="{{ section.settings.slide2_image2.width }}"
+              height="{{ section.settings.slide2_image2.height }}"
+            >
+          {%- else -%}
+            <div class="placeholder-image">
+              <span>Image 4</span>
+            </div>
+          {%- endif -%}
+        </div>
         <!-- Mobile: Single image -->
         <div class="column mobile-only">
           {%- if section.settings.slide2_mobile_image != blank -%}
@@ -363,7 +361,7 @@
       // Simple approach: reset to 0%, then transition to 100%
       activeFill.style.transition = 'none';
       activeFill.style.width = '0%';
-      activeFill.style.backgroundColor = 'rgba(88, 65, 65, 0.8)'; // Make sure it's visible
+      activeFill.style.backgroundColor = 'rgba(255, 255, 255, 0.8)'; // Make sure it's visible
 
       // Force browser reflow
       void activeFill.offsetWidth;
